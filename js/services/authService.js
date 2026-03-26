@@ -1,4 +1,4 @@
-import { ADMIN_EMAIL, supabase } from "../config.js";
+import { supabase } from "../config.js";
 import { normalizeEmail } from "../utils/helpers.js";
 
 async function insertMissingProfile(user) {
@@ -109,6 +109,6 @@ export async function ensureProfile(user) {
   return insertMissingProfile(user);
 }
 
-export function isAdmin(profile, email) {
-  return profile?.role === "admin" && normalizeEmail(email) === ADMIN_EMAIL;
-}
+export function isAdmin(profile) {
+  return profile?.role === "admin";
+} 

@@ -1,4 +1,4 @@
-import { ADMIN_EMAIL, isSupabaseConfigured } from "./config.js";
+import { isSupabaseConfigured } from "./config.js";
 import * as adminService from "./services/adminService.js";
 import * as authService from "./services/authService.js";
 import * as movieService from "./services/movieService.js";
@@ -23,12 +23,7 @@ if (!isSupabaseConfigured) {
     view: "auth",
     error: "Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY, then redeploy.",
   });
-} else if (!ADMIN_EMAIL || ADMIN_EMAIL === "admin@example.com") {
-  setState({
-    view: "auth",
-    error: "Set your real admin email in js/config.js before using the app.",
-  });
-} else {
+}else {
   initializeApp();
 }
 
@@ -84,7 +79,7 @@ async function syncFromSession(session) {
   await authService.ensureProfile(user);
   const profile = await authService.getProfile(user.id);
 
-  if (authService.isAdmin(profile, user.email)) {
+  if (authService.isAdmin(profile)) {
     const [pendingUsers, approvedUsers] = await Promise.all([
       adminService.getPendingUsers(),
       adminService.getApprovedUsers(),
